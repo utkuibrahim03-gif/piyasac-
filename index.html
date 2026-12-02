@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101722">
+  <meta name="description" content="PİYASACI — oyun içi araba ilan pazarı. İlan ver, oyuncu ID'siyle ara, araçları keşfet.">
+  <link rel="canonical" href="https://www.piyasacilar.com/tr">
+  <title>PİYASACI — Oyun İçi Araba Pazarı</title>
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" href="/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/tr" aria-label="PİYASACI ana sayfa">
+      <span class="brand-mark">P</span>
+      <span><strong>PİYASACI</strong><small>OYUN İÇİ ARABA PAZARI</small></span>
+    </a>
+    <div class="top-actions">
+      <span class="online-dot"></span><span class="market-status">Pazar açık</span>
+      <button id="installButton" class="button button-ghost hidden" type="button">Uygulamayı yükle</button>
+    </div>
+  </header>
+
+  <main class="shell">
+    <section class="hero">
+      <div class="hero-copy">
+        <div class="eyebrow"><span></span> OYUNCULARIN PAZARI</div>
+        <h1>Aracını listele.<br><em>Fırsatları yakala.</em></h1>
+        <p>Oyun içindeki araba ilanlarını tek yerde keşfet. Oyuncu ID'siyle ara, kendi ilanını kolayca yayınla.</p>
+        <a class="button button-primary hero-cta" href="#ilan-ver">+ Ücretsiz ilan ver</a>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="art-glow"></div><div class="art-orbit orbit-one"></div><div class="art-orbit orbit-two"></div>
+        <div class="car-emoji">🏎️</div>
+        <div class="art-chip chip-top">PLAYER MARKET</div>
+        <div class="art-chip chip-bottom"><span class="online-dot"></span> YENİ İLANLAR</div>
+      </div>
+    </section>
+
+    <section class="stats" aria-label="Pazar özeti">
+      <div><span class="stat-label">YAYINDAKİ İLAN</span><strong id="listingCount">—</strong></div>
+      <div><span class="stat-label">PAZAR TÜRÜ</span><strong>OYUN İÇİ</strong></div>
+      <div><span class="stat-label">İLAN VERME</span><strong>ÜCRETSİZ</strong></div>
+    </section>
+
+    <section class="market-section" id="pazar">
+      <div class="section-heading">
+        <div><div class="eyebrow">GÜNCEL LİSTELER</div><h2>Araba pazarı</h2></div>
+        <span class="live-label"><span class="online-dot"></span> CANLI LİSTE</span>
+      </div>
+      <div class="filters">
+        <label class="search-box"><span>⌕</span><input id="searchInput" type="search" placeholder="Marka, model veya oyuncu ID'si ara..." autocomplete="off"></label>
+        <select id="sortSelect" aria-label="İlanları sırala">
+          <option value="newest">En yeni</option><option value="low">Fiyat: düşükten yükseğe</option><option value="high">Fiyat: yüksekten düşüğe</option>
+        </select>
+      </div>
+      <div id="listingGrid" class="listing-grid" aria-live="polite">
+        <div class="loading-card">İlanlar yükleniyor...</div>
+      </div>
+      <p id="emptyState" class="empty-state hidden">Aramana uygun ilan bulunamadı. İlk ilanı sen ekle!</p>
+    </section>
+
+    <section class="create-section" id="ilan-ver">
+      <div class="create-intro">
+        <div class="eyebrow">PAZARA KATIL</div>
+        <h2>Arabanı satışa çıkar.</h2>
+        <p>Oyuncu ID'ni kendin gir. Marka, model ve oyun içi fiyatı ekle; ilanını herkes görsün.</p>
+        <div class="privacy-note"><span>🔒</span><span>Silme kodun gizli tutulur. İlanını sonradan kaldırmak için gerekir.</span></div>
+        <div class="privacy-note"><span>ℹ️</span><span>Bu bağımsız bir oyun pazarıdır; oyuncu ID'leri oyun hesabıyla doğrulanmaz. Oyun şifreni asla girme.</span></div>
+      </div>
+      <form id="listingForm" class="listing-form">
+        <div class="form-title"><span class="form-icon">＋</span><div><strong>Yeni ilan oluştur</strong><small>Bilgileri eksiksiz doldur</small></div></div>
+        <label>Oyuncu ID'n<input name="playerId" required minlength="2" maxlength="32" placeholder="Örn. 184205" autocomplete="off"></label>
+        <div class="form-row">
+          <label>Marka<input name="brand" required minlength="2" maxlength="40" placeholder="Örn. BMW"></label>
+          <label>Model<input name="model" required maxlength="50" placeholder="Örn. M4"></label>
+        </div>
+        <label>Satış fiyatı <span class="muted-label">(oyun parası)</span><input name="price" type="number" required min="1" step="any" placeholder="Örn. 250000"></label>
+        <label>İlan silme kodu <span class="muted-label">(en az 4 karakter)</span><input name="deleteCode" type="password" required minlength="4" maxlength="32" placeholder="Sadece senin bileceğin bir kod" autocomplete="new-password"></label>
+        <button class="button button-primary submit-button" type="submit">İlanı yayınla <span>→</span></button>
+        <p id="formMessage" class="form-message" role="status"></p>
+      </form>
+    </section>
+    <footer><a class="footer-brand" href="/tr">PİYASACI</a><span>Oyun topluluğu için hazırlanmış bağımsız ilan pazarı.</span><a href="#pazar">Pazara dön ↑</a></footer>
+  </main>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="/app.js" defer></script>
+</body>
+</html>

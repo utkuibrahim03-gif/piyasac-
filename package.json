@@ -1,0 +1,15 @@
+{
+  "name": "piyasaci-market",
+  "version": "1.1.0",
+  "private": true,
+  "description": "PİYASACI oyun içi araba ilan pazarı",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "pg": "^8.16.3"
+  }
+}
